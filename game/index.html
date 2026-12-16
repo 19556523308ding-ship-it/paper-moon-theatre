@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Moon Theatre — Spot the Difference</title>
+<meta name="description" content="Five paper-cut theatre stages, each shown as twins. Hunt the quiet changes hiding between the two pictures.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="marquee">
+    <div id="brand">
+      <span id="moonBadge" aria-hidden="true">☾</span>
+      <div>
+        <h1>Paper Moon Theatre</h1>
+        <p id="tagline">Five paper stages. Every stage has a twin. Something changed between the acts…</p>
+      </div>
+    </div>
+    <div id="hud" aria-label="Game status">
+      <div class="hudBox" id="remainingBox">
+        <span class="hudLabel">STILL HIDING</span>
+        <span id="remainingCount">7</span>
+      </div>
+      <div class="hudBox">
+        <span class="hudLabel">FOUND</span>
+        <span id="foundCount">0 / 7</span>
+        <span id="foundPips" aria-hidden="true"></span>
+      </div>
+      <div class="hudBox">
+        <span class="hudLabel">TIME</span>
+        <span id="clock">3:00</span>
+        <span id="timeBarWrap"><span id="timeBar"></span></span>
+      </div>
+      <div class="hudBox">
+        <span class="hudLabel">SCORE</span>
+        <span id="score">0</span>
+        <span id="streak"></span>
+      </div>
+    </div>
+  </header>
+
+  <div id="actBar">
+    <div id="actInfo">
+      <span id="actKicker">ACT I</span>
+      <h2 id="actName">The Foxwood Stage</h2>
+      <span id="actHint">Click either picture where the twins disagree.</span>
+    </div>
+    <nav id="actDots" aria-label="Choose an act"></nav>
+    <div id="controls">
+      <button id="hintBtn" type="button">✦ Hint <span id="hintCount">×3</span></button>
+      <button id="zoomBtn" type="button" aria-pressed="false">⌕ Lens</button>
+      <button id="pauseBtn" type="button">❚❚ Pause</button>
+      <button id="restartBtn" type="button">↺ Restart</button>
+      <button id="soundBtn" type="button" aria-pressed="true">♪ Sound</button>
+    </div>
+  </div>
+
+  <main id="twins">
+    <figure class="panel" id="panelA">
+      <canvas id="canvasA" width="1120" height="840" aria-label="Left picture. Click a spot that differs from the right picture."></canvas>
+      <figcaption><span class="panelTag">◐ BEFORE</span><span class="panelNote">the rehearsal</span></figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel" id="panelB">
+      <canvas id="canvasB" width="1120" height="840" aria-label="Right picture. Click a spot that differs from the left picture."></canvas>
+      <figcaption><span class="panelTag">◑ AFTER</span><span class="panelNote">opening night</span></figcaption>
+    </figure>
+  </main>
+
+  <footer id="footBar">
+    <p id="message" role="status" aria-live="polite">The curtain is up. Find every change before the clock runs out.</p>
+    <p id="keys">Mouse: click a difference · Arrows: move the ring · Enter: mark · H: hint · L: lens · P: pause</p>
+  </footer>
+
+  <div id="curtain" hidden>
+    <div id="curtainCard">
+      <p id="curtainKicker">INTERMISSION</p>
+      <h2 id="curtainTitle">Act complete</h2>
+      <div id="stars" aria-label="Star rating"></div>
+      <p id="curtainBody"></p>
+      <ul id="foundList"></ul>
+      <div id="curtainButtons">
+        <button id="curtainPrimary" type="button">Next act →</button>
+        <button id="curtainReplay" type="button">Replay this act</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
